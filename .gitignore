@@ -21,6 +21,18 @@ next-env.d.ts
 *.tsbuildinfo
 .vercel
 
+# Generated reports, test output and assistant/editor residue
+coverage
+playwright-report
+test-results
+*.tmp
+*.bak
+*.backup
+.codex
+.claude
+.cursor
+codex-*.png
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

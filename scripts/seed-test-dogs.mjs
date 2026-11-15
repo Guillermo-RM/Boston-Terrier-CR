@@ -30,7 +30,7 @@ const scriptDirectory = path.dirname(fileURLToPath(import.meta.url))
 const projectDirectory = path.resolve(scriptDirectory, '..')
 const imageDirectory = path.join(projectDirectory, 'public', 'images', 'editorial')
 const seedOwner = 'seed:test-dogs'
-const whatsapp = (process.env.NEXT_PUBLIC_WHATSAPP_CACHORROSRAZAPURA || '50672006675').replace(/[^0-9+]/g, '')
+const whatsapp = '50672006675'
 
 const dogs = [
   {

@@ -1,35 +1,44 @@
 # Boston Terrier CR
 
-Aplicación monolítica con Next.js 16, React 19, MongoDB/Mongoose y Cloudinary. Incluye web pública y panel privado para un único administrador.
+Boston Terrier CR es una plataforma web para presentar, gestionar y comercializar cachorros Boston Terrier en Costa Rica, incluyendo la variante de color conocida como Boston Blue cuando existe disponibilidad.
 
-## Arquitectura
+## Qué problema resuelve
 
-- `/admin`: inicio de sesión con usuario y contraseña.
-- `/admin/panel`: panel protegido antes del renderizado.
-- `/api/auth/*`: sesión JWT de ocho horas en cookie HttpOnly.
-- `/api/admin/*`: operaciones privadas para cachorros, leads e imágenes.
-- `/api/public/*`: lecturas públicas y recepción de contactos.
-- MongoDB conserva los datos; Cloudinary conserva las imágenes.
+Centraliza en una experiencia pública clara la disponibilidad de cachorros, sus fotografías, edad, género, color, precio y documentación. Al mismo tiempo, ofrece un panel privado para que el equipo administre el inventario y atienda consultas sin depender de contenido duplicado o procesos manuales.
 
-Los cachorros usan un solo modelo con los estados `available` y `sold`. La web y el panel están disponibles únicamente en español.
+## Funcionalidades
 
-## Configuración local
+- Catálogo público de cachorros disponibles y cachorros que ya encontraron hogar.
+- Fichas conectadas directamente con WhatsApp, con un mensaje ordenado que incluye los datos del cachorro.
+- Panel administrativo protegido para crear, editar, publicar, marcar como vendido y eliminar cachorros.
+- Gestión de fotografías con Cloudinary, incluyendo eliminación remota al borrar una imagen desde el panel.
+- Bandeja de leads recibidos desde formularios públicos.
+- Guía editorial en español sobre Boston Terrier, cuidados, convivencia, compra responsable y Boston Blue.
+- SEO técnico con metadatos por ruta, sitemap, robots, JSON-LD y `public/llms.txt`.
+- Google Analytics integrado para medir la navegación pública.
 
-1. Crea `.env.local` y define `MONGODB_URI` y `MONGODB_DATABASE` para MongoDB Atlas.
-2. Define `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY` y `CLOUDINARY_API_SECRET`.
-3. Define `ADMIN_USER`, escribe una contraseña de al menos 12 caracteres en `ADMIN_PASSWORD_HASH` y ejecuta `npm run admin:setup`; el comando la sustituye por su hash bcrypt y genera `JWT_SECRET` si falta.
-4. Ejecuta `npm run db:setup` para crear los índices.
-5. Inicia el proyecto con `npm run dev`.
+## Decisiones técnicas
 
-## Comandos
+- Next.js 16 con App Router y React 19 para renderizado híbrido, rutas estáticas de la guía y endpoints del panel.
+- MongoDB con Mongoose para cachorros, estados de disponibilidad/venta y leads.
+- Cloudinary como almacenamiento externo de imágenes, evitando depender del filesystem de Vercel.
+- Autenticación administrativa con sesión JWT en cookie HttpOnly y contraseñas protegidas con bcrypt.
+- Validación de entradas con Zod y separación entre repositorios, servicios de integración y componentes de interfaz.
+- Diseño responsive en español, con navegación pública separada del panel administrativo.
 
-- `npm run dev`: servidor de desarrollo.
-- `npm run build`: compilación de producción.
-- `npm run lint`: revisión de código.
-- `npm run typecheck`: comprobación de TypeScript.
-- `npm run db:setup`: crea los índices de MongoDB.
-- `npm run db:seed:test-dogs`: crea los tres cachorros de prueba si no existen.
-- `npm run admin:hash -- "contraseña"`: genera el hash bcrypt del administrador.
-- `npm run admin:setup`: protege la contraseña configurada y completa el secreto de sesión.
+## Calidad y verificación
 
-Los secretos deben permanecer únicamente en `.env.local` o en las variables de entorno de Vercel.
+El proyecto incluye controles de lint, comprobación estática de TypeScript y compilación de producción. También incorpora scripts de preparación de índices de MongoDB, carga controlada de cachorros de prueba y generación segura de credenciales administrativas para entornos locales.
+
+## Demo
+
+La versión pública está disponible en [bostonterriercr.com](https://www.bostonterriercr.com/).
+
+## Estructura principal
+
+- `app/`: páginas públicas, panel administrativo y rutas API.
+- `components/`: navegación, catálogo, footer y piezas reutilizables.
+- `lib/`: autenticación, base de datos, Cloudinary, validaciones, WhatsApp y contenido SEO.
+- `models/`: modelos de MongoDB.
+- `public/`: imágenes editoriales y recursos públicos.
+- `scripts/`: tareas operativas y datos de prueba reproducibles.
