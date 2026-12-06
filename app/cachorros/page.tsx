@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { DogCatalog } from '@/components/catalog/DogCatalog'
 import { PublicFooter } from '@/components/public-footer/PublicFooter'
+import { hasPrice } from '@/lib/dog-display'
 import { isDatabaseConfigured } from '@/lib/db/mongoose'
 import { listDogs, type DogView } from '@/lib/repositories/dogs'
 import { getWhatsappHref } from '@/lib/whatsapp'
@@ -71,7 +72,7 @@ function buildCatalogStructuredData(puppies: DogView[]) {
           image: puppy.photos.map((photo) => photo.url),
           description: `Cachorro Boston Terrier ${puppy.gender}, color ${puppy.color}, disponible en Costa Rica.`,
           category: 'Cachorro Boston Terrier',
-          offers: puppy.price > 0 ? {
+          offers: hasPrice(puppy.price) ? {
             '@type': 'Offer',
             price: puppy.price,
             priceCurrency: 'CRC',

@@ -1,6 +1,8 @@
 import Image from 'next/image'
 import Link from 'next/link'
+import { DogPhotoFrame } from '@/components/catalog/DogPhotoFrame'
 import { PublicFooter } from '@/components/public-footer/PublicFooter'
+import { buildDogInquiryMessage, formatDogMeta, formatPrice, hasPrice } from '@/lib/dog-display'
 import { articles } from '@/lib/articles'
 import { isDatabaseConfigured } from '@/lib/db/mongoose'
 import { listDogs, type DogView } from '@/lib/repositories/dogs'
@@ -204,18 +206,12 @@ function SectionHeading({ eyebrow, title, text }: { eyebrow: string; title: stri
 }
 
 function PuppyCard({ puppy }: { puppy: DogView }) {
-  const dogWhatsappHref = getWhatsappHref(`Hola, me interesa el cachorro ${puppy.name}.
-
-Edad: ${formatAge(puppy.daysOld)}
-Género: ${puppy.gender}
-Color: ${puppy.color}
-Precio: ${formatPrice(puppy.price)}
-
-¿Podrían brindarme más información?`)
+  const dogWhatsappHref = getWhatsappHref(buildDogInquiryMessage(puppy))
+  const price = formatPrice(puppy.price)
   return (
     <Link className={styles.puppyCard} href={dogWhatsappHref} target="_blank" rel="noopener noreferrer" aria-label={`Consultar por WhatsApp sobre ${puppy.name}`}>
-      <div className={styles.puppyImage}><Image src={puppy.photos[0].url} alt={`${puppy.name}, Boston Terrier disponible`} fill sizes="(max-width: 680px) 100vw, (max-width: 1100px) 50vw, 33vw" /><span>Disponible</span></div>
-      <div className={styles.puppyInfo}><p>{formatAge(puppy.daysOld)} · {puppy.gender} · {puppy.color}</p><div><h3>{puppy.name}</h3><strong>{formatPrice(puppy.price)}</strong></div><span className={styles.whatsappTextLink}>Quiero conocerlo <span aria-hidden="true">→</span></span></div>
+      <DogPhotoFrame className={styles.puppyImage} photo={puppy.photos[0]} alt={`${puppy.name}, Boston Terrier disponible`} sizes="(max-width: 680px) 100vw, (max-width: 1100px) 50vw, 33vw"><span>Disponible</span></DogPhotoFrame>
+      <div className={styles.puppyInfo}><p>{formatDogMeta(puppy)}</p><div><h3>{puppy.name}</h3>{price ? <strong>{price}</strong> : null}</div><span className={styles.whatsappTextLink}>Quiero conocerlo <span aria-hidden="true">→</span></span></div>
     </Link>
   )
 }
@@ -274,7 +270,7 @@ function buildStructuredData(siteUrl: string, puppies: DogView[]) {
             image: puppy.photos.map((photo) => photo.url),
             description: puppy.description || `Cachorro Boston Terrier ${puppy.gender} disponible en Costa Rica.`,
             category: 'Cachorro Boston Terrier',
-            ...(puppy.price > 0 ? {
+            ...(hasPrice(puppy.price) ? {
               offers: {
                 '@type': 'Offer',
                 priceCurrency: 'CRC',
@@ -291,5 +287,3 @@ function buildStructuredData(siteUrl: string, puppies: DogView[]) {
 }
 
 function isExternal(href: string) { return href.startsWith('http') }
-function formatAge(days: number) { if (days < 60) return `${days} ${days === 1 ? 'día' : 'días'}`; const months = Math.floor(days / 30); return `${months} ${months === 1 ? 'mes' : 'meses'}` }
-function formatPrice(price: number) { return new Intl.NumberFormat('es-CR', { style: 'currency', currency: 'CRC', maximumFractionDigits: 0 }).format(price) }

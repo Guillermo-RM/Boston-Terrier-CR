@@ -1,7 +1,8 @@
-import Image from 'next/image'
 import Link from 'next/link'
+import { buildDogInquiryMessage, formatDogMeta, formatPrice } from '@/lib/dog-display'
 import { getWhatsappHref } from '@/lib/whatsapp'
 import type { DogView } from '@/lib/repositories/dogs'
+import { DogPhotoFrame } from './DogPhotoFrame'
 import styles from './DogCatalog.module.css'
 
 type DogCatalogProps = {
@@ -35,24 +36,24 @@ export function DogCatalog({
   return (
     <div className={styles.grid}>
       {dogs.map((dog) => {
-        const dogWhatsappHref = getWhatsappHref(buildDogMessage(dog))
+        const dogWhatsappHref = getWhatsappHref(buildDogInquiryMessage(dog))
+        const price = formatPrice(dog.price)
         return (
           <Link className={styles.card} key={dog.id} href={dogWhatsappHref} target="_blank" rel="noopener noreferrer" aria-label={`Consultar por WhatsApp sobre ${dog.name}`}>
-            <div className={styles.image}>
-              <Image
-                src={dog.photos[0].url}
-                alt={`${dog.name}, Boston Terrier disponible`}
-                fill
-                sizes="(max-width: 720px) 100vw, (max-width: 1100px) 50vw, 33vw"
-              />
+            <DogPhotoFrame
+              className={styles.image}
+              photo={dog.photos[0]}
+              alt={`${dog.name}, Boston Terrier disponible`}
+              sizes="(max-width: 720px) 100vw, (max-width: 1100px) 50vw, 33vw"
+            >
               <span>Disponible</span>
-            </div>
+            </DogPhotoFrame>
 
             <div className={styles.body}>
-              <p className={styles.meta}>{formatAge(dog.daysOld)} · {dog.gender} · {dog.color}</p>
+              <p className={styles.meta}>{formatDogMeta(dog)}</p>
               <div className={styles.titleRow}>
                 <h2>{dog.name}</h2>
-                <strong>{formatPrice(dog.price)}</strong>
+                {price ? <strong>{price}</strong> : null}
               </div>
               <div className={styles.features}>
                 {dog.hasPedigree ? <span>Pedigree</span> : null}
@@ -69,31 +70,4 @@ export function DogCatalog({
 
 function isExternal(href: string) {
   return href.startsWith('http')
-}
-
-function buildDogMessage(dog: DogView) {
-  return `Hola, me interesa el cachorro ${dog.name}.
-
-Edad: ${formatAge(dog.daysOld)}
-Género: ${dog.gender}
-Color: ${dog.color}
-Precio: ${formatPrice(dog.price)}
-
-¿Podrían brindarme más información?`
-}
-
-function formatAge(days: number) {
-  if (days < 60) return `${days} ${days === 1 ? 'día' : 'días'}`
-  const months = Math.floor(days / 30)
-  if (months < 24) return `${months} ${months === 1 ? 'mes' : 'meses'}`
-  const years = Math.floor(months / 12)
-  return `${years} ${years === 1 ? 'año' : 'años'}`
-}
-
-function formatPrice(price: number) {
-  return new Intl.NumberFormat('es-CR', {
-    style: 'currency',
-    currency: 'CRC',
-    maximumFractionDigits: 0,
-  }).format(price)
 }

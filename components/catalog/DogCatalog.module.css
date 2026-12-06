@@ -19,17 +19,6 @@
   transform: translateY(-4px);
 }
 
-.image {
-  position: relative;
-  aspect-ratio: 4 / 3;
-  overflow: hidden;
-}
-
-.image img {
-  object-fit: cover;
-  transition: transform 400ms ease;
-}
-
 .card:hover .image img {
   transform: scale(1.04);
 }
@@ -169,7 +158,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   .card,
-  .image img,
   .whatsappButton {
     transition: none;
   }

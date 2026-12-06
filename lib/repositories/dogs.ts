@@ -39,7 +39,17 @@ export async function getDog(id: string) {
 export async function updateDog(id: string, input: DogInput, username: string) {
   if (!Types.ObjectId.isValid(id)) return null
   await connectMongo()
-  const dog = await Dog.findByIdAndUpdate(id, { ...input, breed: 'Boston Terrier', description: '', contactWhatsapp: WHATSAPP_NUMBER, updatedBy: username }, { returnDocument: 'after', runValidators: true }).lean()
+  // Mongoose drops undefined keys from updates, so a cleared age must be unset explicitly.
+  const { daysOld, ...rest } = input
+  const update = {
+    ...rest,
+    breed: 'Boston Terrier',
+    description: '',
+    contactWhatsapp: WHATSAPP_NUMBER,
+    updatedBy: username,
+    ...(daysOld === undefined ? { $unset: { daysOld: 1 } } : { daysOld }),
+  }
+  const dog = await Dog.findByIdAndUpdate(id, update, { returnDocument: 'after', runValidators: true }).lean()
   return dog ? serialize(dog as Record<string, unknown>) : null
 }
 

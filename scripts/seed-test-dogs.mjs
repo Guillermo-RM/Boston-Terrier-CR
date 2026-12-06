@@ -58,8 +58,8 @@ const dogs = [
     breed: 'Boston Terrier',
     gender: 'Macho',
     color: 'Negro y blanco',
-    daysOld: 82,
-    price: 875000,
+    // Sin edad ni precio: valida que la web los oculte cuando no se definen.
+    price: 0,
     description: 'Cachorro de prueba para comprobar el flujo completo de publicación, venta y eliminación.',
     images: ['puppy-bowtie-garden.webp', 'puppy-red-bandana.webp'],
   },
@@ -122,6 +122,7 @@ try {
           updatedAt: now,
         },
         $setOnInsert: { createdAt: now },
+        ...(record.daysOld === undefined ? { $unset: { daysOld: '' } } : {}),
       },
       { upsert: true },
     )

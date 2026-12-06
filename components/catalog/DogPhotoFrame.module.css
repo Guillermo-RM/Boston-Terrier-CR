@@ -1,0 +1,26 @@
+.frame {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: #151411;
+}
+
+.backdrop {
+  position: absolute;
+  inset: -12%;
+  filter: blur(22px) brightness(0.55) saturate(1.1);
+}
+
+.backdrop img {
+  object-fit: cover;
+}
+
+.photo {
+  transition: transform 400ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photo {
+    transition: none;
+  }
+}

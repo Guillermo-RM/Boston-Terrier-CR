@@ -1,16 +1,22 @@
 import { Schema, model, models, type InferSchemaType } from 'mongoose'
 
-const photoSchema = new Schema({ url: { type: String, required: true }, publicId: { type: String, required: true } }, { _id: false })
+const photoSchema = new Schema({
+  url: { type: String, required: true },
+  publicId: { type: String, required: true },
+  fit: { type: String, enum: ['contain', 'cover'] },
+  focusX: { type: Number, min: 0, max: 100 },
+  focusY: { type: Number, min: 0, max: 100 },
+}, { _id: false })
 
 const dogSchema = new Schema({
   name: { type: String, required: true, trim: true },
   breed: { type: String, required: true },
   gender: { type: String, required: true },
   color: { type: String, required: true },
-  daysOld: { type: Number, required: true, min: 0 },
+  daysOld: { type: Number, min: 0 },
   hasPedigree: { type: Boolean, default: false },
   hasAwards: { type: Boolean, default: false },
-  price: { type: Number, required: true, min: 0 },
+  price: { type: Number, default: 0, min: 0 },
   photos: { type: [photoSchema], validate: [(value: unknown[]) => value.length > 0, 'Se requiere una fotografía.'] },
   description: { type: String, default: '' },
   contactWhatsapp: { type: String, default: '50672006675' },

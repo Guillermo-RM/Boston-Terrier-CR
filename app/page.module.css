@@ -53,8 +53,7 @@
 .catalogGrid, .postGrid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1.25rem; }
 .puppyCard { display: block; overflow: hidden; border: 1px solid rgba(208,176,112,.19); border-radius: .25rem; background: #0d0d0d; color: inherit; text-decoration: none; transition: border-color 180ms ease, transform 180ms ease; }
 .puppyCard:hover { border-color: rgba(224,192,128,.5); transform: translateY(-4px); }
-.puppyImage { position: relative; aspect-ratio: 4/3; overflow: hidden; }
-.puppyImage img, .familyImage img, .postImage img { object-fit: cover; transition: transform 400ms ease; }
+.familyImage img, .postImage img { object-fit: cover; transition: transform 400ms ease; }
 .postImage img { object-position: center 38%; }
 .puppyCard:hover img, .familyCard:hover img, .postCard:hover img { transform: scale(1.04); }
 .puppyImage > span { position: absolute; top: 1rem; left: 1rem; padding: .5rem .7rem; background: var(--gold-highlight); color: #0b0905; font-size: .62rem; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; }
@@ -143,5 +142,5 @@
   .heroActions a { width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .primaryButton, .secondaryButton, .lightButton, .puppyCard, .puppyImage img, .familyImage img, .postImage img, .editorialGallery img { transition: none; }
+  .primaryButton, .secondaryButton, .lightButton, .puppyCard, .familyImage img, .postImage img, .editorialGallery img { transition: none; }
 }
