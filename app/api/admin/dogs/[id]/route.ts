@@ -15,11 +15,17 @@ export async function PUT(request: Request, context: DogRouteContext) {
     if (!current) return Response.json({ ok: false, error: { code: 'NOT_FOUND', message: 'Perro no encontrado.' } }, { status: 404 })
     const input = dogInputSchema.parse(await request.json())
     const nextPhotoIds = new Set(input.photos.map((photo) => photo.publicId))
-    if (current.photos.some((photo) => !nextPhotoIds.has(photo.publicId))) {
-      return Response.json({ ok: false, error: { code: 'PHOTO_REMOVAL_REQUIRED', message: 'Elimina las fotografías con el botón correspondiente antes de guardar.' } }, { status: 409 })
-    }
+    const removedPhotoIds = current.photos.map((photo) => photo.publicId).filter((publicId) => !nextPhotoIds.has(publicId))
     const dog = await updateDog(id, input, username)
     if (!dog) return Response.json({ ok: false, error: { code: 'NOT_FOUND', message: 'Perro no encontrado.' } }, { status: 404 })
+    // Photos removed in the editor are deleted from Cloudinary once the record no longer uses them.
+    if (removedPhotoIds.length) {
+      try {
+        await deleteImages(removedPhotoIds)
+      } catch (error) {
+        console.error('No fue posible eliminar fotografías retiradas en Cloudinary.', removedPhotoIds, error)
+      }
+    }
     revalidatePath('/')
     return ok(dog)
   } catch (error) {
