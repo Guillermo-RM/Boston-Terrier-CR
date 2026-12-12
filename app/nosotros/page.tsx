@@ -111,7 +111,7 @@ export default function AboutPage() {
           </nav>
         </div>
       </section>
-      <section className={styles.cta}><h2>¿Querés conocer a tu futuro compañero?</h2><div><p>Escribinos para coordinar una visita o videollamada y resolver todas tus dudas sobre nuestros cachorros.</p><Link className={styles.whatsappButton} href={whatsappHref} target={whatsappHref.startsWith('http') ? '_blank' : undefined}>Escribir por WhatsApp ↗</Link></div></section>
+      <section className={styles.cta}><h2>¿Quieres conocer a tu futuro compañero?</h2><div><p>Escríbenos para coordinar una visita o videollamada y resolver todas tus dudas sobre nuestros cachorros.</p><Link className={styles.whatsappButton} href={whatsappHref} target={whatsappHref.startsWith('http') ? '_blank' : undefined}>Escribir por WhatsApp ↗</Link></div></section>
       <PublicFooter />
     </main>
   )

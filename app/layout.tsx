@@ -3,7 +3,7 @@ import Script from 'next/script'
 import type { ReactNode } from 'react'
 import { PublicChrome } from '@/components/public-chrome/PublicChrome'
 import { getWhatsappHref } from '@/lib/whatsapp'
-import { GUIDE_URL, RELATED_SITES, SITE_DESCRIPTION, SITE_LOGO, SITE_NAME, SITE_URL, SOCIAL_LINKS } from '@/lib/site'
+import { GUIDE_URL, RELATED_SITES, SITE_DESCRIPTION, SITE_LOGO, SITE_NAME, SITE_SHARE_IMAGE, SITE_URL, SOCIAL_LINKS } from '@/lib/site'
 import './globals.css'
 
 const GOOGLE_ANALYTICS_ID = process.env.NEXT_PUBLIC_GA_ID || 'G-31645M7Y4B'
@@ -15,34 +15,6 @@ export const metadata: Metadata = {
     template: '%s | Boston Terrier CR',
   },
   description: SITE_DESCRIPTION,
-  keywords: [
-    'boston terrier costa rica',
-    'cachorros boston terrier costa rica',
-    'boston terrier en venta costa rica',
-    'comprar boston terrier costa rica',
-    'venta de boston terrier costa rica',
-    'criadero boston terrier costa rica',
-    'boston terrier precio costa rica',
-    'cachorros boston terrier en venta',
-    'boston terrier disponibles costa rica',
-    'boston terrier con pedigree costa rica',
-    'boston terrier raza pura costa rica',
-    'cachorro boston terrier precio',
-    'boston terrier macho precio',
-    'boston terrier hembra precio',
-    'reservar cachorro boston terrier',
-    'criador responsable boston terrier',
-    'boston terrier con garantía de salud',
-    'boston terrier vacunado y desparasitado',
-    'boston terrier entrega en Costa Rica',
-    'camada boston terrier costa rica',
-    'boston blue costa rica',
-    'boston blue en venta costa rica',
-    'comprar boston blue costa rica',
-    'cachorro boston blue precio',
-    'boston terrier blue precio costa rica',
-    'guía boston terrier costa rica',
-  ],
   alternates: { canonical: '/' },
   openGraph: {
     type: 'website',
@@ -51,13 +23,13 @@ export const metadata: Metadata = {
     siteName: 'Boston Terrier CR',
     title: 'Cachorros Boston Terrier en Costa Rica',
     description: SITE_DESCRIPTION,
-    images: [{ url: SITE_LOGO, width: 1600, height: 1600, alt: 'Boston Terrier CR - cachorros Boston Terrier y Boston Blue en Costa Rica' }],
+    images: [{ url: SITE_SHARE_IMAGE, width: 1600, height: 900, alt: 'Cachorros Boston Terrier en un hogar en Costa Rica' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Cachorros Boston Terrier en Costa Rica',
     description: SITE_DESCRIPTION,
-    images: [SITE_LOGO],
+    images: [SITE_SHARE_IMAGE],
   },
   robots: { index: true, follow: true },
   category: 'Mascotas',
@@ -77,6 +49,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
         logo: SITE_LOGO,
         description: SITE_DESCRIPTION,
         sameAs: [...SOCIAL_LINKS, ...RELATED_SITES],
+        address: { '@type': 'PostalAddress', addressLocality: 'Alajuela', addressCountry: 'CR' },
         areaServed: { '@type': 'Country', name: 'Costa Rica' },
         knowsAbout: ['Boston Terrier', 'Boston Blue', 'cuidado de cachorros', 'crianza responsable'],
         contactPoint: { '@type': 'ContactPoint', contactType: 'sales', telephone: '+50672006675', availableLanguage: 'Spanish' },
@@ -107,6 +80,11 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
             function gtag(){window.dataLayer.push(arguments);}
             gtag('js', new Date());
             gtag('config', '${GOOGLE_ANALYTICS_ID}', { page_path: window.location.pathname });
+            document.addEventListener('click', function (event) {
+              var target = event.target;
+              var link = target && target.closest ? target.closest('a[href*="wa.me"], a[href*="whatsapp.com"]') : null;
+              if (link) gtag('event', 'generate_lead', { method: 'whatsapp', page_path: window.location.pathname });
+            });
           `}
         </Script>
         <script id="site-structured-data" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />

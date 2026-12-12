@@ -22,7 +22,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: article.seoTitle,
     description: article.description,
-    keywords: article.keywords,
     authors: [{ name: SITE_NAME }],
     robots: { index: true, follow: true },
     alternates: { canonical: `/guia/${article.slug}` },

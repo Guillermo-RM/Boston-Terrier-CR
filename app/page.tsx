@@ -2,12 +2,11 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { DogPhotoFrame } from '@/components/catalog/DogPhotoFrame'
 import { PublicFooter } from '@/components/public-footer/PublicFooter'
-import { buildDogInquiryMessage, formatDogMeta, formatPrice, hasPrice } from '@/lib/dog-display'
+import { buildDogInquiryMessage, formatDogMeta, formatPrice } from '@/lib/dog-display'
 import { articles } from '@/lib/articles'
 import { isDatabaseConfigured } from '@/lib/db/mongoose'
 import { listDogs, type DogView } from '@/lib/repositories/dogs'
 import { getWhatsappHref } from '@/lib/whatsapp'
-import { SITE_DESCRIPTION, SITE_LOGO, SITE_URL } from '@/lib/site'
 import styles from './page.module.css'
 
 export const dynamic = 'force-dynamic'
@@ -50,8 +49,7 @@ export default async function Home() {
     : [[], []]
 
   const whatsappHref = getWhatsappHref()
-  const siteUrl = getSiteUrl()
-  const jsonLd = buildStructuredData(siteUrl, puppies)
+  const jsonLd = buildStructuredData()
 
   return (
     <main className={styles.main}>
@@ -220,69 +218,15 @@ function EmptyState({ label, title, text, href, action }: { label: string; title
   return <div className={styles.emptyState}><span>{label}</span><h3>{title}</h3><p>{text}</p><Link className={`${styles.secondaryButton} ${styles.whatsappButton}`} href={href} target={isExternal(href) ? '_blank' : undefined}>{action} <span aria-hidden="true">→</span></Link></div>
 }
 
-function getSiteUrl() {
-  return SITE_URL
-}
-
-function buildStructuredData(siteUrl: string, puppies: DogView[]) {
+function buildStructuredData() {
   return {
     '@context': 'https://schema.org',
-    '@graph': [
-      {
-        '@type': 'Organization',
-        '@id': `${siteUrl}/#organization`,
-        name: 'Boston Terrier CR',
-        alternateName: 'Maison Boston',
-        url: siteUrl,
-        logo: SITE_LOGO,
-        description: SITE_DESCRIPTION,
-        sameAs: ['https://www.instagram.com/cachorrospetchochos/', 'https://www.facebook.com/petchochos.chinchilla', 'https://www.tiktok.com/@cachorros_petchochos'],
-        areaServed: { '@type': 'Country', name: 'Costa Rica' },
-        knowsAbout: ['Boston Terrier', 'Boston Blue', 'cachorros Boston Terrier en venta', 'cuidados de cachorros'],
-      },
-      {
-        '@type': 'WebSite',
-        '@id': `${siteUrl}/#website`,
-        url: siteUrl,
-        name: 'Boston Terrier CR',
-        inLanguage: 'es-CR',
-        publisher: { '@id': `${siteUrl}/#organization` },
-        about: [{ '@type': 'Thing', name: 'Boston Terrier' }, { '@type': 'Thing', name: 'Boston Blue' }],
-      },
-      {
-        '@type': 'FAQPage',
-        mainEntity: faqItems.map(([question, answer]) => ({
-          '@type': 'Question',
-          name: question,
-          acceptedAnswer: { '@type': 'Answer', text: answer },
-        })),
-      },
-      {
-        '@type': 'ItemList',
-        name: 'Cachorros Boston Terrier disponibles en Costa Rica',
-        numberOfItems: puppies.length,
-        itemListElement: puppies.map((puppy, index) => ({
-          '@type': 'ListItem',
-          position: index + 1,
-          item: {
-            '@type': 'Product',
-            name: `${puppy.name}, cachorro Boston Terrier`,
-            image: puppy.photos.map((photo) => photo.url),
-            description: puppy.description || `Cachorro Boston Terrier ${puppy.gender} disponible en Costa Rica.`,
-            category: 'Cachorro Boston Terrier',
-            ...(hasPrice(puppy.price) ? {
-              offers: {
-                '@type': 'Offer',
-                priceCurrency: 'CRC',
-                price: puppy.price,
-                availability: 'https://schema.org/InStock',
-                url: `${siteUrl}/#disponibles`,
-              },
-            } : {}),
-          },
-        })),
-      },
-    ],
+    '@type': 'FAQPage',
+    mainEntity: faqItems.map(([question, answer]) => ({
+      '@type': 'Question',
+      name: question,
+      acceptedAnswer: { '@type': 'Answer', text: answer },
+    })),
   }
 }
 
