@@ -31,7 +31,7 @@ export function ContactForm() {
       setFeedback('Recibimos tu consulta. Te contactaremos lo antes posible.')
     } catch {
       setStatus('error')
-      setFeedback('No pudimos enviar el mensaje. Intentá nuevamente o escribinos por WhatsApp.')
+      setFeedback('No pudimos enviar el mensaje. Intenta nuevamente o escríbenos por WhatsApp.')
     }
   }
 

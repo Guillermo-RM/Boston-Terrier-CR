@@ -13,7 +13,6 @@ export const dynamic = 'force-dynamic'
 export const metadata: Metadata = {
   title: 'Cachorros Boston Terrier disponibles en Costa Rica',
   description: 'Catálogo de cachorros Boston Terrier en venta en Costa Rica. Consulta edad, género, color, documentación, precio y disponibilidad de Boston Terrier y Boston Blue cuando haya ejemplares publicados.',
-  keywords: ['cachorros boston terrier disponibles', 'cachorros boston terrier en venta', 'boston terrier precio costa rica', 'boston blue costa rica', 'boston blue en venta costa rica', 'comprar boston blue costa rica', 'cachorro boston blue precio', 'boston terrier macho precio', 'boston terrier hembra precio'],
   alternates: { canonical: '/cachorros' },
   openGraph: {
     title: 'Cachorros Boston Terrier disponibles en Costa Rica',

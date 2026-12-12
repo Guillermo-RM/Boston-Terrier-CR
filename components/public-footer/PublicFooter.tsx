@@ -53,7 +53,7 @@ export function PublicFooter() {
 
         <div className={styles.contactColumn}>
           <span>Contacto rápido</span>
-          <h2>¿Querés conocer a tu futuro compañero?</h2>
+          <h2>¿Quieres conocer a tu futuro compañero?</h2>
           <p>Consultanos disponibilidad, precio y próximos pasos.<br />+506 7200 6675</p>
           <Link href={whatsappHref} target={whatsappHref.startsWith('http') ? '_blank' : undefined} rel={whatsappHref.startsWith('http') ? 'noopener noreferrer' : undefined}>Escribir por WhatsApp <span aria-hidden="true">↗</span></Link>
         </div>

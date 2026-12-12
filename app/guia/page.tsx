@@ -10,7 +10,6 @@ import styles from './guia.module.css'
 export const metadata: Metadata = {
   title: 'Guía del Boston Terrier: carácter, cuidados y convivencia',
   description: 'Guía en español sobre el Boston Terrier y el Boston Blue: características, carácter, cuidados, convivencia, precio, salud preventiva y decisiones responsables para familias en Costa Rica.',
-  keywords: ['boston terrier características', 'boston terrier cuidados', 'boston terrier carácter', 'boston terrier familia', 'boston terrier costa rica', 'qué es un boston blue', 'boston blue color', 'boston blue precio costa rica', 'boston terrier salud', 'boston terrier cuidados cachorro'],
   alternates: { canonical: '/guia' },
   openGraph: {
     type: 'website',

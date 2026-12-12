@@ -55,7 +55,7 @@ export default function ContactPage() {
       <section className={styles.contactSection} aria-labelledby="contact-title">
         <div className={styles.contactIntro}>
           <p className={styles.eyebrow}>Atención personalizada</p>
-          <h2 id="contact-title">Elegí cómo querés contactarnos.</h2>
+          <h2 id="contact-title">Elige cómo quieres contactarnos.</h2>
           <p>Podés escribirnos directamente por WhatsApp o completar el formulario. Respondemos cada consulta de manera personal.</p>
 
           <Link className={styles.whatsappButton} href={whatsappHref} target={whatsappHref.startsWith('http') ? '_blank' : undefined} rel={whatsappHref.startsWith('http') ? 'noopener noreferrer' : undefined}>
